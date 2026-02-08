@@ -1,73 +1,56 @@
-# React + TypeScript + Vite
+# React Skills
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19 + TypeScript + Vite 7 を使用したプロジェクトです。
 
-Currently, two official plugins are available:
+## 技術スタック
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Frontend Framework**: React 19 with TypeScript
+- **Build Tool**: Vite 7
+- **Data Fetching**: @tanstack/react-query
+- **UI Components**: Material UI
+- **Architecture**: Atomic Design（atoms / molecules / organisms）
 
-## React Compiler
+## 開発コマンド
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+# 開発サーバーを起動
+npm run dev
 
-## Expanding the ESLint configuration
+# 本番用ビルド
+npm run build
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+# Lintを実行
+npm run lint
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# 本番ビルドをプレビュー
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## フォルダ構成
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── components/
+│   ├── atoms/        # 最小単位のUIコンポーネント
+│   ├── molecules/    # atomsを組み合わせたコンポーネント
+│   └── organisms/    # molecules/atomsを組み合わせた複合コンポーネント
+├── pages/            # ページレベルコンポーネント
+├── router/           # ルーティング設定
+├── hooks/            # カスタムReactフック（API呼び出しはここ経由）
+├── api/              # API呼び出し専用
+├── types/            # TypeScript型定義（Props・APIレスポンス含む）
+├── utils/            # ユーティリティ関数
+└── assets/           # 静的アセット
+```
+
+## 開発ルール
+
+- **型安全性**: すべてのPropsとAPIレスポンスの型を`types/`フォルダに定義する
+- **API呼び出し**: 外部APIへのアクセスは必ず`hooks/`配下のカスタムフック経由で行う
+- **404ページ**: 存在しないルートに対する404ページを用意する
+
+## TypeScript設定
+
+- Strict mode有効
+- Target: ES2022
+- JSX: react-jsx transform（コンポーネントでのReact importは不要）
